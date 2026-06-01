@@ -1,0 +1,12 @@
+{
+  "mlflow_uri": "http://mlflow:5000",
+  "model_name": "fraud-detection",
+  "model_type": "gradient_boosting",
+  "n_estimators": 200,
+  "learning_rate": 0.05,
+  "max_depth": 6,
+  "min_f1_threshold": 0.85,
+  "feature_store_uri": "redis://feature-store:6379",
+  "training_data_bucket": "s3://devops-ai-training-data/fraud/",
+  "experiment": "fraud-detection-prod"
+}

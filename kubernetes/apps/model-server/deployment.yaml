@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-server
+  namespace: devops-ai
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-server
+  template:
+    metadata:
+      labels:
+        app: model-server
+    spec:
+      tolerations:
+        - key: "nvidia.com/gpu"
+          operator: "Exists"
+          effect: "NoSchedule"
+      nodeSelector:
+        node.kubernetes.io/instance-type: g4dn.xlarge
+      containers:
+        - name: model-server
+          image: ghcr.io/org/devops-ai/model-training:latest
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+              memory: "8Gi"
+            requests:
+              nvidia.com/gpu: 1
+              memory: "4Gi"
+          env:
+            - name: MODEL_NAME
+              value: "fraud-detection"
+            - name: MODEL_STAGE
+              value: "Production"
+            - name: MLFLOW_TRACKING_URI
+              value: "http://mlflow.mlops:5000"
